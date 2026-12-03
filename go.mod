@@ -6,9 +6,9 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/nexssp/cost/adapters/kernel v0.5.0
 	github.com/nexssp/cost/adapters/postgres v0.4.0
-	github.com/nexssp/flow v0.111.0
+	github.com/nexssp/flow v0.114.0
 	github.com/nexssp/kernel v1.0.0
-	github.com/nexssp/storage v0.12.0
+	github.com/nexssp/storage v0.12.1
 )
 
 require (
