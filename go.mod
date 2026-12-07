@@ -6,7 +6,7 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/nexssp/cost/adapters/kernel v0.5.0
 	github.com/nexssp/cost/adapters/postgres v0.4.0
-	github.com/nexssp/flow v0.114.0
+	github.com/nexssp/flow v0.121.0
 	github.com/nexssp/kernel v1.0.0
 	github.com/nexssp/storage v0.12.1
 )
@@ -28,7 +28,6 @@ require (
 	github.com/ncruces/go-strftime v1.2.0 // indirect
 	github.com/nexssp/validation v0.7.0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
-	github.com/tetratelabs/wazero v1.12.0 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect

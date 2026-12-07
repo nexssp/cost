@@ -42,8 +42,8 @@ github.com/nexssp/cost/adapters/kernel v0.5.0 h1:qRvICLJ/RgI5fIPD60HaGYPrKEile7c
 github.com/nexssp/cost/adapters/kernel v0.5.0/go.mod h1:kw5Uwp02NRL6GELnTykzzAZcc+dLh+oisOpZWyZxwPA=
 github.com/nexssp/cost/adapters/postgres v0.4.0 h1:Nrt+OgxdMcSpUde1HG6YBsCV9wNkMa78vmi99lEyVxg=
 github.com/nexssp/cost/adapters/postgres v0.4.0/go.mod h1:CMuWRCFvYrdbModIaSSSdAP5duo9tqBYCQjrMR10t8A=
-github.com/nexssp/flow v0.114.0 h1:jkggtO4b1dlmYAjoIiH/GDdsVEzma6XMijozoWExhlg=
-github.com/nexssp/flow v0.114.0/go.mod h1:Vi/zuyhr2UhLqfZsgTBsumRAkesa7bjK5lWp2wL8Feg=
+github.com/nexssp/flow v0.121.0 h1:KCYfi6aaZDnVQS0fBLLzV9nFmjmQfqd/3/xKT1gL7fs=
+github.com/nexssp/flow v0.121.0/go.mod h1:Vi/zuyhr2UhLqfZsgTBsumRAkesa7bjK5lWp2wL8Feg=
 github.com/nexssp/kernel v1.0.0 h1:9D4A3RNQKWIvAJe9OfGTTiIyaZl6l8Mj9vFRXu10TTQ=
 github.com/nexssp/kernel v1.0.0/go.mod h1:eqN7xzRvQ/a+r8TTUsFwE2FERasH7/tRnaFV0opD5pM=
 github.com/nexssp/storage v0.12.1 h1:DfPNNBGBcoWCtZNOSWR4T5otgos0DPZ7LAoHRII/IA0=
@@ -60,8 +60,6 @@ github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UV
 github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-github.com/tetratelabs/wazero v1.12.0 h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
-github.com/tetratelabs/wazero v1.12.0/go.mod h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
 golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
