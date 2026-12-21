@@ -51,10 +51,7 @@ func dynamicEstimateGuard(ledger cost.Reserver, spec estimateSpec) action.AnyHoo
 				}
 				return
 			}
-			actual := state.estimate
-			if reporter, ok := result.(cost.Reporter); ok {
-				actual = max(reporter.CostMicros(), 0)
-			}
+			actual, _ := cost.ResolveSettlement(state.estimate, result)
 			if err := finishReservation(ctx, state.reservation, true, actual); err != nil {
 				slog.Error("failed to commit dynamic cost reservation", "error", err)
 				return

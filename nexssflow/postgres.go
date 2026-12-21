@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -191,7 +192,7 @@ func (s *postgresStore) quotaMiddleware(estimateSpec estimateSpec, actionName st
 			reservation, err := ledger.Reserve(ctx, estimate)
 			if err != nil {
 				if errors.Is(err, cost.ErrBudgetExceeded) {
-					return setQuotaState(input, false, deniedState)
+					return setQuotaState(input, false, deniedState, "")
 				}
 				return nil, fmt.Errorf("cost: reserve %s for account: %w", s.accountingMode, err)
 			}
@@ -218,10 +219,7 @@ func (s *postgresStore) quotaMiddleware(estimateSpec estimateSpec, actionName st
 			if resultErr != nil {
 				return output, resultErr
 			}
-			actual := estimate
-			if reporter, ok := output.(cost.Reporter); ok {
-				actual = max(reporter.CostMicros(), 0)
-			}
+			actual, source := cost.ResolveSettlement(estimate, output)
 			if err := finishReservation(ctx, reservation, true, actual); err != nil {
 				return nil, fmt.Errorf("cost: settle %s reservation: %w", s.accountingMode, err)
 			}
@@ -229,7 +227,7 @@ func (s *postgresStore) quotaMiddleware(estimateSpec estimateSpec, actionName st
 			if actual > 0 {
 				if s.accountingMode == "wallet" {
 					// Commit writes the debit and action classification atomically.
-					return setQuotaState(output, true, "wallet_charged")
+					return setQuotaState(output, true, "wallet_charged", source)
 				}
 				domain, operation := actionDomainOperation(actionName)
 				recordCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), accountingTimeout)
@@ -240,7 +238,7 @@ func (s *postgresStore) quotaMiddleware(estimateSpec estimateSpec, actionName st
 					return nil, fmt.Errorf("cost: record durable usage: %w", err)
 				}
 			}
-			return setQuotaState(output, true, "reserved")
+			return setQuotaState(output, true, "reserved", source)
 		}
 	}
 }
@@ -389,24 +387,50 @@ func stringField(input any, field string) (string, error) {
 	return strings.TrimSpace(value), nil
 }
 
-func setQuotaState(value any, reserved bool, state string) (any, error) {
-	var object map[string]any
-	switch input := value.(type) {
-	case map[string]any:
-		object = input
-	case map[string]string:
-		object = make(map[string]any, len(input))
-		for key, field := range input {
-			object[key] = field
-		}
-	default:
-		return nil, fmt.Errorf("cost: durable accounting target must return an object, got %T", value)
+// setQuotaState returns the action output with quota metadata added. The
+// output may be a map or any JSON-marshalable typed result (for example a
+// struct returned by a typed Kernel action); typed results are viewed through
+// their JSON object so the quota fields can be attached. source is empty for a
+// denial (no settlement happened); on settlement it records how the committed
+// amount was chosen.
+func setQuotaState(value any, reserved bool, state string, source cost.SettlementSource) (any, error) {
+	object, err := quotaStateObject(value)
+	if err != nil {
+		return nil, err
 	}
-	result := make(map[string]any, len(object)+2)
+	result := make(map[string]any, len(object)+3)
 	maps.Copy(result, object)
 	result["quota_reserved"] = reserved
 	result["quota_state"] = state
+	if source != "" {
+		result["quota_cost_source"] = string(source)
+	}
 	return result, nil
+}
+
+func quotaStateObject(value any) (map[string]any, error) {
+	switch input := value.(type) {
+	case map[string]any:
+		return input, nil
+	case map[string]string:
+		object := make(map[string]any, len(input))
+		for key, field := range input {
+			object[key] = field
+		}
+		return object, nil
+	}
+	encoded, err := json.Marshal(value)
+	if err != nil {
+		return nil, fmt.Errorf("cost: durable accounting target %T cannot be encoded as a JSON object: %w", value, err)
+	}
+	var object map[string]any
+	if err := json.Unmarshal(encoded, &object); err != nil {
+		return nil, fmt.Errorf("cost: durable accounting target must be an object, got %T: %w", value, err)
+	}
+	if object == nil {
+		return nil, fmt.Errorf("cost: durable accounting target must be an object, got %T", value)
+	}
+	return object, nil
 }
 
 func finishReservation(ctx context.Context, reservation cost.Reservation, commit bool, actual int64) error {

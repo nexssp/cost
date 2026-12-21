@@ -4,6 +4,8 @@
 
 The modifier reserves the estimate before its target runs, then commits the reported cost when the target result implements `cost.Reporter` or commits the estimate otherwise. On action failure, cancellation, or panic, it releases the reservation. In PostgreSQL mode, insufficient monthly quota or wallet funds becomes a branchable denial result; database, identity, suspended-account, and settlement failures remain errors.
 
+Cost reporting is three-state: a plain `cost.Reporter` is authoritative, a result that also implements `cost.KnownReporter` (`CostKnown() bool`) can report that its price is unknown, and a known zero price (for example a free local model) still settles to zero. When a `KnownReporter` reports an unknown price, settlement keeps the reservation estimate instead of committing zero. Settlement adds `quota_cost_source` to the result (`reported`, `estimate_no_reporter`, or `estimate_unknown_price`) so callers can tell which basis was charged. Typed (struct) action results are returned as their JSON object with the quota fields added, matching how Flow exposes them.
+
 ## `@require` configuration
 
 All options are recognized by the bundle factory. Budget and estimates are integer micro-units: one unit of currency equals 1,000,000 micros.
@@ -96,7 +98,7 @@ The memory backend remains the default and can be configured as follows:
 @require github.com/nexssp/cost/nexssflow { budget: "1000000", currency: "USD" }
 ```
 
-`:cost_estimate=N` reserves `N` micros before the modified action. A successful result implementing `cost.Reporter` supplies the actual cost; otherwise the estimate is committed. For a request-dependent amount, pass a path such as `:cost_estimate=.policy.estimate_micros`. The path is compiled once, but its value is looked up and validated for every invocation. Paths only traverse object fields (no arbitrary expressions or code evaluation). The value must be a non-negative integer number of micros; a missing, fractional, string, or invalid value fails closed before the protected action runs.
+`:cost_estimate=N` reserves `N` micros before the modified action. A successful result implementing `cost.Reporter` supplies the actual cost unless a `cost.KnownReporter` reports the price as unknown; otherwise the estimate is committed. For a request-dependent amount, pass a path such as `:cost_estimate=.policy.estimate_micros`. The path is compiled once, but its value is looked up and validated for every invocation. Paths only traverse object fields (no arbitrary expressions or code evaluation). The value must be a non-negative integer number of micros; a missing, fractional, string, or invalid value fails closed before the protected action runs.
 
 This works with the existing Storage KV Flow bundle: a storage lookup can produce a record whose `value` contains `estimate_micros`, and the Cost modifier can read `.value.estimate_micros` from the input it receives. Configure that KV alias with a persistent backend such as `sqlite` or `postgres` when the policy must survive restarts. Storage remains the source of the value; Cost does not duplicate its schema or cache policy data at compile time. Pass `request: .` to `kv.get` to carry the original business payload through the lookup in the result's `request` field; without it, the existing KV result shape is unchanged.
 

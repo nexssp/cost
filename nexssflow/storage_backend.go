@@ -109,7 +109,7 @@ func (s *storageQuotaStore) quotaMiddleware(estimateSpec estimateSpec, actionNam
 			reservation, err := ledger.Reserve(ctx, estimate)
 			if err != nil {
 				if errors.Is(err, cost.ErrBudgetExceeded) {
-					return setQuotaState(input, false, "runtime_budget_exceeded")
+					return setQuotaState(input, false, "runtime_budget_exceeded", "")
 				}
 				return nil, fmt.Errorf("cost: load or reserve runtime tenant budget: %w", err)
 			}
@@ -136,10 +136,7 @@ func (s *storageQuotaStore) quotaMiddleware(estimateSpec estimateSpec, actionNam
 			if resultErr != nil {
 				return output, resultErr
 			}
-			actual := estimate
-			if reporter, ok := output.(cost.Reporter); ok {
-				actual = max(reporter.CostMicros(), 0)
-			}
+			actual, source := cost.ResolveSettlement(estimate, output)
 			if err := finishReservation(ctx, reservation, true, actual); err != nil {
 				return nil, fmt.Errorf("cost: settle runtime tenant reservation: %w", err)
 			}
@@ -154,7 +151,7 @@ func (s *storageQuotaStore) quotaMiddleware(estimateSpec estimateSpec, actionNam
 					return nil, fmt.Errorf("cost: record runtime tenant usage: %w", err)
 				}
 			}
-			return setQuotaState(output, true, "runtime_reserved")
+			return setQuotaState(output, true, "runtime_reserved", source)
 		}
 	}
 }

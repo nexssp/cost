@@ -64,7 +64,7 @@ func TestTenantValueRequiresTopLevelNonEmptyString(t *testing.T) {
 }
 
 func TestSetQuotaStatePreservesTicketFields(t *testing.T) {
-	got, err := setQuotaState(map[string]any{"ticket_id": "ticket-1", "route": "drafted"}, false, "monthly_quota_exceeded")
+	got, err := setQuotaState(map[string]any{"ticket_id": "ticket-1", "route": "drafted"}, false, "monthly_quota_exceeded", "")
 	if err != nil {
 		t.Fatal(err)
 	}
