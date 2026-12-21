@@ -45,10 +45,7 @@ func GuardAction(ledger cost.Reserver, estimateMicros int64) action.AnyHook {
 				return
 			}
 
-			actual := estimateMicros
-			if reporter, ok := result.(cost.Reporter); ok {
-				actual = max(reporter.CostMicros(), 0)
-			}
+			actual, _ := cost.ResolveSettlement(estimateMicros, result)
 
 			if err := finishContext(ctx, reservation, true, actual); err != nil {
 				slog.Error("failed to commit cost reservation", "error", err)

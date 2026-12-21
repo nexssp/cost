@@ -153,3 +153,66 @@ func TestGuardActionNilMetaSafety(t *testing.T) {
 		t.Fatalf("expected fallback domain/op 'action', got %s.%s", entries[0].Domain, entries[0].Operation)
 	}
 }
+
+type knownReportedResult struct {
+	cost  int64
+	known bool
+}
+
+func (r knownReportedResult) CostMicros() int64 { return r.cost }
+func (r knownReportedResult) CostKnown() bool   { return r.known }
+
+func TestGuardActionUnknownPriceKeepsReservationEstimate(t *testing.T) {
+	ledger := cost.NewLedger(100_000, cost.USD)
+	act := action.New("orders.checkout", func(_ context.Context, _ string) (knownReportedResult, error) {
+		return knownReportedResult{cost: 0, known: false}, nil
+	}).
+		AnyHook(kernelcost.GuardAction(ledger, 50_000)).
+		Build()
+
+	if _, err := act.Do(context.Background(), "input"); err != nil {
+		t.Fatalf("unexpected action failure: %v", err)
+	}
+	if ledger.SpentMicros() != 50_000 {
+		t.Fatalf("unknown price spent = %d, want the reservation estimate 50000", ledger.SpentMicros())
+	}
+	entries := ledger.Entries()
+	if len(entries) != 1 || entries[0].CostMicros != 50_000 {
+		t.Fatalf("unknown price entries = %+v, want one estimate-sized entry", entries)
+	}
+}
+
+func TestGuardActionKnownReportedCostSettlesActual(t *testing.T) {
+	ledger := cost.NewLedger(100_000, cost.USD)
+	act := action.New("orders.checkout", func(_ context.Context, _ string) (knownReportedResult, error) {
+		return knownReportedResult{cost: 30_000, known: true}, nil
+	}).
+		AnyHook(kernelcost.GuardAction(ledger, 50_000)).
+		Build()
+
+	if _, err := act.Do(context.Background(), "input"); err != nil {
+		t.Fatalf("unexpected action failure: %v", err)
+	}
+	if ledger.SpentMicros() != 30_000 {
+		t.Fatalf("known reported cost spent = %d, want 30000", ledger.SpentMicros())
+	}
+}
+
+func TestGuardActionKnownExplicitFreeSettlesZero(t *testing.T) {
+	ledger := cost.NewLedger(100_000, cost.USD)
+	act := action.New("orders.checkout", func(_ context.Context, _ string) (knownReportedResult, error) {
+		return knownReportedResult{cost: 0, known: true}, nil
+	}).
+		AnyHook(kernelcost.GuardAction(ledger, 50_000)).
+		Build()
+
+	if _, err := act.Do(context.Background(), "input"); err != nil {
+		t.Fatalf("unexpected action failure: %v", err)
+	}
+	if ledger.SpentMicros() != 0 {
+		t.Fatalf("explicitly free known price spent = %d, want 0", ledger.SpentMicros())
+	}
+	if entries := ledger.Entries(); len(entries) != 0 {
+		t.Fatalf("explicitly free entries = %+v, want none", entries)
+	}
+}

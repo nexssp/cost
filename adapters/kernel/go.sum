@@ -1,5 +1,5 @@
-github.com/nexssp/cost v0.9.3 h1:OyJROR5YYBGJX6zBHzvsp+ri7IzETSdQrqwXjf9rJzo=
-github.com/nexssp/cost v0.9.3/go.mod h1:K1JgxlzaSVmez8u/XJ3U5hpcGMsYFNFfSAPOrv5W83Y=
+github.com/nexssp/cost v0.10.0 h1:b/8b2Ox1ffpOokgjz393Z6tM0UPLOyukHzKb1iKFpGw=
+github.com/nexssp/cost v0.10.0/go.mod h1:Zqfbj+8CRw1UQYctxb8YGlCI2eFbDrh3DToPRVYYZ4o=
 github.com/nexssp/kernel v1.1.1 h1:7VLwDu/zFttT8/dtrDToVJ+otR9apzxudUEkrnXoaoI=
 github.com/nexssp/kernel v1.1.1/go.mod h1:mnbXcRAUfmgZls3cZmKpK54uHGfK0DtqmyZmLHf7ie0=
 golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=

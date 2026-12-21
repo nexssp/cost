@@ -3,7 +3,7 @@ module github.com/nexssp/cost/adapters/kernel
 go 1.27.5
 
 require (
-	github.com/nexssp/cost v0.9.3
+	github.com/nexssp/cost v0.10.0
 	github.com/nexssp/kernel v1.1.1
 )
 
