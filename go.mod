@@ -3,12 +3,12 @@ module github.com/nexssp/cost
 go 1.27.5
 
 require (
-	github.com/jackc/pgx/v5 v5.13.0
-	github.com/nexssp/cost/adapters/kernel v0.5.0
+	github.com/jackc/pgx/v5 v5.14.0
+	github.com/nexssp/cost/adapters/kernel v0.6.0
 	github.com/nexssp/cost/adapters/postgres v0.4.0
-	github.com/nexssp/flow v0.128.0
-	github.com/nexssp/kernel v1.1.1
-	github.com/nexssp/storage v0.13.1
+	github.com/nexssp/flow v0.133.0
+	github.com/nexssp/kernel v1.1.2
+	github.com/nexssp/storage v0.13.2
 )
 
 require (
@@ -35,7 +35,7 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
-	modernc.org/libc v1.83.3 // indirect
+	modernc.org/libc v1.83.5 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
 	modernc.org/sqlite v1.64.0 // indirect

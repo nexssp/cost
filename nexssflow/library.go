@@ -20,6 +20,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/nexssp/flow/compiler"
 	"github.com/nexssp/kernel/action"
@@ -171,6 +172,15 @@ type RecordResult struct {
 	Recorded bool `json:"recorded"`
 }
 
+type recordRequest struct {
+	ID         string    `json:"id,omitempty"`
+	Domain     string    `json:"domain"`
+	Operation  string    `json:"operation"`
+	CostMicros int64     `json:"cost_micros"`
+	Currency   string    `json:"currency"`
+	Timestamp  time.Time `json:"timestamp,omitzero"`
+}
+
 func snapshotAction(ledger *cost.Ledger) action.AnyAction {
 	return action.New(ID+".snapshot", func(_ context.Context, _ any) (Snapshot, error) {
 		limit := ledger.LimitMicros()
@@ -189,7 +199,19 @@ func snapshotAction(ledger *cost.Ledger) action.AnyAction {
 }
 
 func recordAction(ledger *cost.Ledger) action.AnyAction {
-	return action.New(ID+".record", func(ctx context.Context, event cost.Event) (RecordResult, error) {
+	return action.New(ID+".record", func(ctx context.Context, request recordRequest) (RecordResult, error) {
+		event := cost.Event{
+			ID:         request.ID,
+			Domain:     request.Domain,
+			Operation:  request.Operation,
+			CostMicros: request.CostMicros,
+			Timestamp:  request.Timestamp,
+		}
+		if request.Currency != "" {
+			if err := event.Currency.UnmarshalText([]byte(request.Currency)); err != nil {
+				return RecordResult{}, err
+			}
+		}
 		if err := ledger.Record(ctx, event); err != nil {
 			return RecordResult{}, err
 		}
