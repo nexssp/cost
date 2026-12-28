@@ -42,8 +42,8 @@ github.com/nexssp/cost/adapters/kernel v0.6.0 h1:LsHoUNQS/bWlFfX9+kPIfMRsIU9dkjq
 github.com/nexssp/cost/adapters/kernel v0.6.0/go.mod h1:YMXBh/5sJYaZdk52dUnufS0Annrh3KQrcoe3kW8jJXk=
 github.com/nexssp/cost/adapters/postgres v0.4.0 h1:Nrt+OgxdMcSpUde1HG6YBsCV9wNkMa78vmi99lEyVxg=
 github.com/nexssp/cost/adapters/postgres v0.4.0/go.mod h1:CMuWRCFvYrdbModIaSSSdAP5duo9tqBYCQjrMR10t8A=
-github.com/nexssp/flow v0.133.0 h1:1Y0zJmXr3TICk0NGa7q38ojh8ZsiwKeYuNls2OwiSLo=
-github.com/nexssp/flow v0.133.0/go.mod h1:PhOZ4NRMQ7yd7O5bV559otPaKANBwu7W6xDiexj2fo8=
+github.com/nexssp/flow v0.139.4 h1:bCPOboK/XlMiWgpEmJ6fIpaRemJWxsV1SlXO+7DSytc=
+github.com/nexssp/flow v0.139.4/go.mod h1:PhOZ4NRMQ7yd7O5bV559otPaKANBwu7W6xDiexj2fo8=
 github.com/nexssp/kernel v1.1.2 h1:RUwjmNpbgk+GTIYUqSzHANfFbUSmz+CVhD3NkmTB5j0=
 github.com/nexssp/kernel v1.1.2/go.mod h1:mnbXcRAUfmgZls3cZmKpK54uHGfK0DtqmyZmLHf7ie0=
 github.com/nexssp/storage v0.13.2 h1:Zy3ntPHyEpD2/0B4YQHDd/ATZ1p6IP2GY1KVOk3TLD0=
