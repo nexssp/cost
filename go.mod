@@ -3,12 +3,12 @@ module github.com/nexssp/cost
 go 1.27.5
 
 require (
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/nexssp/cost/adapters/kernel v0.6.0
 	github.com/nexssp/cost/adapters/postgres v0.4.0
-	github.com/nexssp/flow v0.139.4
+	github.com/nexssp/flow v0.140.0
 	github.com/nexssp/kernel v1.1.2
-	github.com/nexssp/storage v0.13.2
+	github.com/nexssp/storage v0.13.5
 )
 
 require (
@@ -25,7 +25,7 @@ require (
 	github.com/kr/text v0.2.0 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/ncruces/go-strftime v1.2.2 // indirect
+	github.com/ncruces/go-strftime v1.3.0 // indirect
 	github.com/nexssp/validation v0.7.2 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	golang.org/x/crypto v0.62.0 // indirect
@@ -35,7 +35,7 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
-	modernc.org/libc v1.83.5 // indirect
+	modernc.org/libc v1.83.6 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
 	modernc.org/sqlite v1.64.0 // indirect
